@@ -2595,7 +2595,7 @@ window.SmartStock.i18n.addPhrases({"Search…": "ရှာဖွေရန်…"
     }
     function draw() {
       const t = ui.dataTable({ rows: rows(), pageSize: 15, empty: { title: 'No sales found', hint: 'Completed sales appear here. Change the filters or make a sale in POS.' }, columns: [
-        { key: 'number', label: 'No.', render: (s) => el('button', { class: 'link-btn', type: 'button', onclick: () => openDetails(s.id, () => { draw(); }) }, s.number) },
+        { key: 'number', label: 'No.', render: (s) => { const names = s.lines.map((l) => l.productName).filter(Boolean); const txt = names.length > 3 ? names.slice(0, 3).join(', ') + ' +' + (names.length - 3) : names.join(', '); return el('div', null, el('button', { class: 'link-btn', type: 'button', onclick: () => openDetails(s.id, () => { draw(); }) }, s.number), el('span', { class: 'sub', style: 'display:block;max-width:300px;white-space:normal' }, txt)); } },
         { key: 'createdAt', label: 'Time', render: (s) => formatDate(s.createdAt, true) },
         { key: 'customerName', label: 'Customer', render: (s) => (s.customerId ? s.customerName : 'Walk-in') },
         { key: 'items', label: 'Items', num: true, sortValue: (s) => s.lines.length, render: (s) => String(s.lines.length) },
